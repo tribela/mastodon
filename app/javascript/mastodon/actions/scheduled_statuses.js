@@ -3,7 +3,7 @@ import { List as ImmutableList, fromJS } from 'immutable';
 import api from '../api';
 
 import { showAlert } from './alerts';
-import { ensureComposeIsVisible } from './compose';
+import { initializeComposer } from '../reducers/slices/composer';
 
 export const SCHEDULED_STATUSES_FETCH_REQUEST = 'SCHEDULED_STATUSES_FETCH_REQUEST';
 export const SCHEDULED_STATUSES_FETCH_SUCCESS = 'SCHEDULED_STATUSES_FETCH_SUCCESS';
@@ -74,7 +74,7 @@ export function setComposeToScheduledStatus(scheduledStatus) {
       scheduledStatus,
       maxOptions: getState().server.getIn(['server', 'configuration', 'polls', 'max_options']),
     });
-    ensureComposeIsVisible(getState);
+    dispatch(initializeComposer());
   };
 }
 

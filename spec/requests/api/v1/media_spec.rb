@@ -170,7 +170,7 @@ RSpec.describe 'Media' do
 
     context 'when the filename extension is also spoofed' do
       let(:params) do
-        { file: Rack::Test::UploadedFile.new(Rails.root.join('spec', 'fixtures', 'files', 'attachment.webm'), 'image/png', original_filename: 'spoofed.png') }
+        { file: Rack::Test::UploadedFile.new(file_fixture('attachment.webm'), 'image/png', original_filename: 'spoofed.png') }
       end
 
       it 'rejects the upload based on the detected content type' do

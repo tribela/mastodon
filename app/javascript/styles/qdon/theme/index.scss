@@ -18,11 +18,6 @@ html:not([data-color-scheme]) {
   @include mastodon-dark.tokens;
   @include utils.invert-on-dark;
   @include dark.tokens;
-
-  &[data-contrast='high'],
-  [data-contrast='high'] & {
-    @include mastodon-dark.base-indigo-contrast;
-  }
 }
 
 // Light theme
@@ -33,9 +28,4 @@ html:not([data-color-scheme]) {
   @include mastodon-light.tokens;
   @include utils.invert-on-light;
   @include light.tokens;
-
-  &[data-contrast='high'],
-  [data-contrast='high'] & {
-    @include mastodon-light.base-indigo-contrast;
-  }
 }

@@ -87,10 +87,9 @@ Rails.application.configure do
 
   config.action_mailer.default_options = { from: 'notifications@localhost' }
 
-  # If using a Heroku, Vagrant or generic remote development environment,
-  # use letter_opener_web, accessible at  /letter_opener.
-  # Otherwise, use letter_opener, which launches a browser window to view sent mail.
-  config.action_mailer.delivery_method = ENV['HEROKU'] || ENV['VAGRANT'] || ENV['REMOTE_DEV'] ? :letter_opener_web : :letter_opener
+  # If using a remote env, use letter_opener_web, accessible at /letter_opener.
+  # Otherwise, use letter_opener, which launches a browser window to view mail.
+  config.action_mailer.delivery_method = ENV['HEROKU'] || ENV['REMOTE_DEV'] ? :letter_opener_web : :letter_opener
 
   config.x.trusted_metrics = [IPAddr.new('127.0.0.1')]
   if ENV['TRUSTED_METRICS_IP'].present?

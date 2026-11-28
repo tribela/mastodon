@@ -33,8 +33,7 @@ input[type='search'],
 input[type='url'],
 input[type='number'],
 textarea,
-select,
-.autosuggest-textarea__textarea {
+select {
   background: var(--color-win95-window) !important;
   color: var(--color-win95-window-text) !important;
   border: none !important;
@@ -339,10 +338,8 @@ a.hashtag {
 }
 
 // Compose area
-.compose-form {
-  .compose-form__buttons-wrapper {
-    background: var(--color-win95-button-face);
-  }
+._feat_compose__footer {
+  background: var(--color-win95-button-face);
 }
 
 // Action buttons - Windows 95 style
@@ -381,17 +378,13 @@ a.hashtag {
 }
 
 // Compose form buttons - smaller padding to prevent overflow
-.compose-form__buttons-wrapper {
+._feat_compose__footer {
   padding: 4px;
-}
-
-.compose-form__buttons {
   flex-wrap: wrap;
   gap: 2px;
 
-  button,
+  button:not([type='submit']),
   .icon-button,
-  .compose-form__upload-button-icon,
   .text-icon-button {
     background: var(--color-win95-button-face);
     border-radius: 0;
@@ -415,12 +408,12 @@ a.hashtag {
         inset 2px 2px 0 var(--color-win95-button-shadow);
     }
 
-    .icon {
+    svg {
       color: var(--color-win95-black);
     }
   }
 
-  .character-counter {
+  ._feat_compose__counter {
     background: var(--color-win95-button-face);
     padding: 2px 6px;
     box-shadow:

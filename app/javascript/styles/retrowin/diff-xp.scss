@@ -99,10 +99,7 @@ input[type='url'],
 input[type='number'],
 textarea,
 select,
-.autosuggest-textarea__textarea,
-.compose-form .autosuggest-textarea__textarea,
-.compose-form__autosuggest-wrapper,
-.compose-form textarea {
+._feat_compose__textarea {
   background: #fff;
   color: var(--color-xp-text);
   border: 1px solid var(--color-xp-button-shadow);
@@ -669,10 +666,8 @@ a.hashtag {
 }
 
 // Compose area
-.compose-form {
-  .compose-form__buttons-wrapper {
-    background: var(--color-xp-button-face);
-  }
+._feat_compose__footer {
+  background: var(--color-xp-button-face);
 }
 
 // XP style scrollbars

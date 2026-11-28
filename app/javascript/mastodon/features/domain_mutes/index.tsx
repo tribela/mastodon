@@ -5,8 +5,7 @@ import { defineMessages, useIntl, FormattedMessage } from 'react-intl';
 import { Helmet } from '@unhead/react/helmet';
 
 import { Column } from '@/mastodon/components/column';
-import { ColumnHeader } from '@/mastodon/components/column/header';
-import VisibilityOffIcon from '@/material-icons/400-24px/visibility_off.svg?react';
+import { ColumnHeader } from '@/mastodon/components/column_header';
 import { apiGetDomainmutes } from 'mastodon/api/domain_mutes';
 import type { ApiDomainMuteJSON } from 'mastodon/api_types/domain_mute';
 import { MutedDomain } from 'mastodon/components/muted_domain';
@@ -74,12 +73,8 @@ const Mutes: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
       label={intl.formatMessage(messages.heading)}
     >
       <ColumnHeader
-        icon='ban'
-        iconComponent={VisibilityOffIcon}
         title={intl.formatMessage(messages.heading)}
-        multiColumn={multiColumn}
-        showBackButton
-        scrollTopOnClick
+        withBackButton={multiColumn && 'auto'}
       />
 
       <ScrollableList

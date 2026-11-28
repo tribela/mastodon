@@ -8,15 +8,13 @@ import CalendarTodayIcon from '@/material-icons/400-24px/calendar_today.svg?reac
 import DeleteIcon from '@/material-icons/400-24px/delete.svg?react';
 import EditIcon from '@/material-icons/400-24px/edit.svg?react';
 import { Icon } from 'flavours/glitch/components/icon';
-import { LanguageIcon } from 'flavours/glitch/components/status/legacy/icons';
 import { RelativeTimestamp } from 'flavours/glitch/components/relative_timestamp';
 import { VisibilityIcon } from 'flavours/glitch/components/visibility_icon';
 import MediaGallery from 'flavours/glitch/components/media_gallery';
-import { VisibilityQuoteLabel } from 'flavours/glitch/features/compose/components/visibility_button';
 import { openModal } from 'flavours/glitch/actions/modal';
 import { setComposeToScheduledStatus } from 'flavours/glitch/actions/scheduled_statuses';
 import { deleteScheduledStatus, updateScheduledStatus } from 'flavours/glitch/actions/scheduled_statuses';
-import { me } from 'flavours/glitch/initial_state';
+import { languages, me } from 'flavours/glitch/initial_state';
 import { ScheduleButton } from 'flavours/glitch/features/compose/components/schedule_button';
 
 const messages = defineMessages({
@@ -31,6 +29,13 @@ const messages = defineMessages({
   minutes: { id: 'intervals.full.minutes', defaultMessage: '{number, plural, one {# minute} other {# minutes}}' },
   hours: { id: 'intervals.full.hours', defaultMessage: '{number, plural, one {# hour} other {# hours}}' },
   days: { id: 'intervals.full.days', defaultMessage: '{number, plural, one {# day} other {# days}}' },
+  quoteAnyone: { id: 'privacy.quote.anyone', defaultMessage: '{visibility}, anyone can quote' },
+  quoteLimited: { id: 'privacy.quote.limited', defaultMessage: '{visibility}, quotes limited' },
+  quoteDisabled: { id: 'privacy.quote.disabled', defaultMessage: '{visibility}, quotes disabled' },
+  visibilityPublic: { id: 'privacy.public.short', defaultMessage: 'Public' },
+  visibilityUnlisted: { id: 'privacy.unlisted.short', defaultMessage: 'Quiet public' },
+  visibilityPrivate: { id: 'privacy.private.short', defaultMessage: 'Followers' },
+  visibilityDirect: { id: 'privacy.direct.short', defaultMessage: 'Specific people' },
 });
 
 function escapeHtml(text) {
@@ -85,6 +90,15 @@ export function ScheduledStatusCard({ scheduledStatus, account }) {
   const quotePolicy = (quoteApprovalPolicy === 'public' || quoteApprovalPolicy === 'followers' || quoteApprovalPolicy === 'nobody')
     ? quoteApprovalPolicy
     : 'nobody';
+  const visibilityLabels = { public: messages.visibilityPublic, unlisted: messages.visibilityUnlisted, private: messages.visibilityPrivate, direct: messages.visibilityDirect };
+  const visibilityText = visibility ? intl.formatMessage(visibilityLabels[visibility] || messages.visibilityPublic) : '';
+  const quoteLabel = validVisibility && visibility !== 'private' && visibility !== 'direct'
+    ? (quotePolicy === 'nobody'
+      ? intl.formatMessage(messages.quoteDisabled, { visibility: visibilityText })
+      : quotePolicy !== 'public'
+        ? intl.formatMessage(messages.quoteLimited, { visibility: visibilityText })
+        : intl.formatMessage(messages.quoteAnyone, { visibility: visibilityText }))
+    : null;
 
   return (
     <div className='status status-wrapper scheduled-status-card'>
@@ -98,9 +112,9 @@ export function ScheduledStatusCard({ scheduledStatus, account }) {
             <span className='status__visibility'>
               <VisibilityIcon visibility={visibility} />
             </span>
-            <span className='scheduled-status-card__visibility-quote'>
-              <VisibilityQuoteLabel visibility={visibility} quotePolicy={quotePolicy} />
-            </span>
+            {quoteLabel && (
+              <span className='scheduled-status-card__visibility-quote'>{quoteLabel}</span>
+            )}
           </>
         )}
         {language && (
@@ -194,6 +208,23 @@ export function ScheduledStatusCard({ scheduledStatus, account }) {
     </div>
   );
 }
+
+function LanguageIcon({ language }) {
+  if (!languages) return null;
+
+  const lang = languages.find((lang) => lang[0] === language);
+  if (!lang) return null;
+
+  return (
+    <span className='text-icon' title={`${lang[2]} (${lang[1]})`} aria-hidden='true'>
+      {lang[0].toUpperCase()}
+    </span>
+  );
+}
+
+LanguageIcon.propTypes = {
+  language: PropTypes.string.isRequired,
+};
 
 ScheduledStatusCard.propTypes = {
   scheduledStatus: ImmutablePropTypes.map.isRequired,
