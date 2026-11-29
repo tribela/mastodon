@@ -25,8 +25,17 @@ import { selectComposePrivacy, selectComposeQuotePolicy } from './selectors';
 
 export const ComposeSettingsMenu: React.FC = () => {
   const privacy = useAppSelector(selectComposePrivacy);
+  // Qdon: glitch-soc's extra composer settings are hidden behind the
+  // "unlock hidden feature" command (Konami command / About page taps).
+  const unlockedHiddenFeature = useAppSelector(
+    (state) => !!state.local_settings.get('unlock_hidden_feature'),
+  );
 
   if (privacy === 'direct') {
+    if (!unlockedHiddenFeature) {
+      return null;
+    }
+
     return (
       <Menu>
         <MenuTrigger as={IconButton} icon={GearIcon} size='sm'>
@@ -49,9 +58,13 @@ export const ComposeSettingsMenu: React.FC = () => {
       <MenuList maxWidth={310} placement='bottom-end' strategy='fixed'>
         <ComposeSettingsInnerMenu />
 
-        <MenuItemDivider />
+        {unlockedHiddenFeature && (
+          <>
+            <MenuItemDivider />
 
-        <GlitchSettings />
+            <GlitchSettings />
+          </>
+        )}
       </MenuList>
     </Menu>
   );
