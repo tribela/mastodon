@@ -3,9 +3,8 @@ html {
 }
 
 .status__content__text,
-.e-content,
-.edit-indicator__content,
-.reply-indicator__content {
+._comp_status_content__content,
+._feat_compose__reply {
   pre:has(> code) {
     border: 1px solid var(--color-border-primary);
     word-break: break-all;

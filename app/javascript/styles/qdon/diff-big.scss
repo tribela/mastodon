@@ -23,17 +23,17 @@ html {
   --fs-3xl: 1.75rem; // 28px
 }
 
-.button {
+.button,
+._comp_button__base {
   font-size: 16px;
 }
 
-.column-header {
+._comp_column_header__root {
   font-size: 18px;
+  line-height: 1;
 }
 
-.column-header,
-.drawer__header,
-.column-back-button {
+._feat_navigation_panel_header__root {
   line-height: 1;
 }
 
@@ -61,19 +61,14 @@ html {
   font-size: 16px;
 }
 
-.status__info {
-  .status__display-name {
-    font-size: 16px;
-  }
+._comp_status_header__name {
+  font-size: 16px;
 }
 
-.status__content {
+.status__content,
+._comp_status_content__content {
   font-size: 18px;
   line-height: 26px;
-}
-
-.status__content__spoiler-link {
-  font-size: 12px;
 }
 
 .status__relative-time {
@@ -98,15 +93,11 @@ html {
   font-size: 16px;
 }
 
-.block-modal__container,
-.confirmation-modal__container,
-.mute-modal__container,
-.report-moal__target {
+.safety-action-modal__top,
+.dialog-modal__content,
+.report-dialog-modal__container,
+.confirmation-modal__container {
   font-size: 18px;
-}
-
-.confirmation-modal__do_not_ask_again {
-  font-size: 16px;
 }
 
 .admin-wrapper {
@@ -134,7 +125,8 @@ html {
 }
 
 .simple_form {
-  .btn {
+  .button,
+  ._comp_button__base {
     font-size: 16px;
   }
 

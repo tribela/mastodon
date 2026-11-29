@@ -24,7 +24,8 @@ html {
 
 // XP Luna style buttons (rounded, neutral gray)
 .button,
-.link-button {
+.link-button,
+._comp_button__base {
   background: linear-gradient(
     180deg,
     #fff 0%,
@@ -60,8 +61,7 @@ html {
   }
 
   // Primary/branded buttons - XP blue style
-  &.button--primary,
-  &.button--block {
+  &._comp_button__solid {
     background: linear-gradient(
       180deg,
       #fff 0%,
@@ -108,7 +108,7 @@ select,
 }
 
 // XP Luna title bar (blue gradient with rounded top)
-.column-header {
+._comp_column_header__root {
   background: linear-gradient(
     180deg,
     var(--color-xp-title-gradient-end) 0%,
@@ -125,7 +125,7 @@ select,
 }
 
 // XP Taskbar style header
-.drawer__header {
+._feat_navigation_panel_header__root {
   background: linear-gradient(
     180deg,
     #3168d5 0%,
@@ -139,14 +139,12 @@ select,
   font-weight: bold;
 }
 
-.column-header__title {
+._comp_column_header__title {
   color: var(--color-xp-text-white);
 }
 
 // Back button and column header buttons
-.column-header__back-button,
-.column-header__button,
-.column-back-button {
+._comp_column_header__root button {
   color: var(--color-xp-text-white);
 
   &:hover {
@@ -159,7 +157,7 @@ select,
 }
 
 // Top navigation header icons
-.drawer__header {
+._feat_navigation_panel_header__root {
   a,
   button {
     color: var(--color-xp-text-white);
@@ -175,8 +173,7 @@ select,
   }
 
   // XP Start Button - green with gradient
-  > a:first-child,
-  > button:first-child {
+  ._feat_navigation_panel_header__newPostButton {
     background: linear-gradient(
       180deg,
       #5ebe5e 0%,
@@ -212,6 +209,11 @@ select,
       display: none;
     }
 
+    // The button label is replaced by the Start text
+    ._comp_button__label {
+      font-size: 0;
+    }
+
     &:hover {
       background: linear-gradient(
         180deg,
@@ -237,7 +239,7 @@ select,
 }
 
 // Navigation panel
-.navigation-panel {
+._feat_navigation_panel__root {
   background: var(--color-xp-window-bg);
 
   a,
@@ -287,11 +289,11 @@ select option {
 }
 
 // Columns area spacing
-.columns-area {
+._comp_columns_area__root {
   padding: 0;
 }
 
-.columns-area__panels__main {
+._comp_columns_area__main {
   padding: 0;
 }
 
@@ -330,7 +332,7 @@ select option {
   }
 }
 
-.drawer__header {
+._feat_navigation_panel_header__root {
   border: none;
   border-radius: 0;
   margin: 0;
@@ -354,47 +356,45 @@ select option {
   margin: 0;
   padding: 8px;
 
-  .search__icon-wrapper {
+  ._comp_search__searchIcon {
     top: 50%;
     transform: translateY(-50%);
     margin-inline-start: 10px;
   }
 
-  .search__input {
+  ._comp_search__search input {
     padding-inline-start: 36px;
   }
 }
 
-.column-header {
+._comp_column_header__root {
   border: none;
   border-radius: 0;
   margin: 0;
 }
 
 // Single column layout
-.columns-area__panels {
-  &__pane {
-    &__inner {
-      background: var(--color-xp-window-bg);
-      border: 3px solid var(--color-xp-title-blue);
-      border-radius: 5px;
-      margin: 8px;
-      padding: 8px;
-      box-shadow: 2px 2px 4px rgba(0, 0, 0, 15%);
-      overflow: hidden;
+._comp_columns_area__root {
+  ._comp_columns_area__navigationWrapper {
+    background: var(--color-xp-window-bg);
+    border: 3px solid var(--color-xp-title-blue);
+    border-radius: 5px;
+    margin: 8px;
+    padding: 8px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 15%);
+    overflow: hidden;
 
-      // Mobile: reset for sliding navigation panel
-      @media screen and (width <= 759px) {
-        border: none;
-        border-radius: 0;
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
-      }
+    // Mobile: reset for sliding navigation panel
+    @media screen and (width <= 759px) {
+      border: none;
+      border-radius: 0;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
     }
   }
 
-  &__main {
+  ._comp_columns_area__main {
     border: none;
     margin: 8px;
     overflow: hidden;
@@ -416,13 +416,14 @@ select option {
       }
     }
 
-    .column-header {
+    ._comp_column_header__root {
       border: none;
       border-radius: 0;
     }
   }
 }
 
+._comp_status__root,
 .status,
 .detailed-status,
 .account,
@@ -451,6 +452,7 @@ select option {
 }
 
 // Status cards
+._comp_status__root,
 .status {
   border-bottom: 1px solid #c0c0c0;
 }
@@ -521,7 +523,8 @@ select option {
 }
 
 // Status action bar icons
-.status__action-bar {
+.status__action-bar,
+._comp_status__actions {
   .icon-button {
     color: #808080 !important;
 
@@ -591,8 +594,7 @@ a.hashtag {
 
 // Tab bars and navigation - fix contrast
 .account__section-headline,
-.notification__filter-bar,
-.detailed-status__action-bar {
+.notification__filter-bar {
   background: var(--color-xp-button-face);
   border-bottom: 1px solid var(--color-xp-button-shadow);
   border-left: 3px solid var(--color-xp-title-blue);
@@ -611,41 +613,28 @@ a.hashtag {
 }
 
 // Fix dark backgrounds
-.account__header,
-.account__header__bar {
+._comp_account_header__header,
+._comp_account_header__barWrapper {
   background: var(--color-xp-button-face);
 }
 
-.account__header__tabs__name {
+._comp_account_header__name {
   h1,
   small {
     color: var(--color-xp-text);
   }
 }
 
-.account__header__bio {
+._comp_account_header__note {
   color: var(--color-xp-text);
 }
 
-// Badge styling
-.account-role {
-  background: var(--color-xp-window-white);
-  color: var(--color-xp-light-blue);
-  border: 1px solid var(--color-xp-button-shadow);
-}
-
 // Account details (joined date, etc.)
-.account__header__fields {
+._comp_account_header__fieldList {
   background: var(--color-xp-window-white);
   border: 1px solid var(--color-xp-button-shadow);
 
-  dt {
-    color: var(--color-xp-text);
-    background: var(--color-xp-button-face);
-    border-bottom: 1px solid var(--color-xp-button-shadow);
-  }
-
-  dd {
+  ._comp_account_header__fieldItem {
     color: var(--color-xp-text);
     background: var(--color-xp-window-white);
     border-bottom: 1px solid var(--color-xp-button-shadow);
@@ -653,7 +642,7 @@ a.hashtag {
 }
 
 // Extra info sections
-.account__header__extra__links {
+._comp_account_header__numberFields {
   color: var(--color-xp-text);
 
   a {
@@ -699,14 +688,10 @@ a.hashtag {
   border: 3px solid #0054e3;
 }
 
-.confirmation-modal,
-.report-modal,
-.actions-modal,
-.mute-modal,
-.block-modal,
-.boost-modal,
-.embed-modal,
-.focal-point-modal {
+.safety-action-modal,
+.dialog-modal,
+.report-dialog-modal,
+.actions-modal {
   background: #ece9d8;
   color: #000;
   border-radius: 0 !important;
@@ -736,17 +721,16 @@ a.hashtag {
   }
 }
 
-.confirmation-modal__content,
-.report-modal__content {
+.dialog-modal__content,
+.report-dialog-modal__container {
   padding: 16px 20px;
   color: #000;
   background: #ece9d8;
 }
 
-.confirmation-modal__action-bar,
-.report-modal__action-bar,
-.mute-modal__action-bar,
-.block-modal__action-bar {
+.safety-action-modal__actions,
+.dialog-modal__content__actions,
+.report-dialog-modal__actions {
   background: #ece9d8;
   border-top: none;
   padding: 12px 20px 20px;
@@ -810,7 +794,7 @@ a.hashtag {
 // ===========================================
 [data-color-scheme='dark'] {
   // Dark mode title bars - dark gray gradient
-  .column-header {
+  ._comp_column_header__root {
     background: linear-gradient(
       180deg,
       #5a5a5a 0%,
@@ -821,7 +805,7 @@ a.hashtag {
     );
   }
 
-  .drawer__header {
+  ._feat_navigation_panel_header__root {
     background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 50%, #1e1e1e 100%);
   }
 
@@ -844,21 +828,17 @@ a.hashtag {
     border-color: #2c2c2c;
   }
 
-  .column-header {
+  ._comp_column_header__root {
     border-color: #2c2c2c;
   }
 
   // Single column layout - dark borders
-  .columns-area__panels {
-    &__pane__inner {
-      border-color: #2c2c2c;
-    }
+  ._comp_columns_area__navigationWrapper {
+    border-color: #2c2c2c;
   }
 
   // Header buttons - white on dark title bar
-  .column-header__back-button,
-  .column-header__button,
-  .column-back-button {
+  ._comp_column_header__root button {
     color: #fff;
 
     .icon {
@@ -906,7 +886,7 @@ a.hashtag {
 }
 
 // Mobile bottom navigation bar - XP Taskbar style
-.ui__navigation-bar {
+._feat_navigation_panel_mobile_nav__root {
   background: linear-gradient(
     180deg,
     #3168d5 0%,
@@ -918,11 +898,12 @@ a.hashtag {
   border-top: 2px solid #0a246a;
   backdrop-filter: none;
 
-  &__items {
+  ._feat_navigation_panel_mobile_nav__list {
     padding: 0 4px;
   }
 
-  &__item {
+  ._feat_navigation_panel_mobile_nav__list a,
+  ._feat_navigation_panel_mobile_nav__list button {
     color: #fff;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 50%);
     padding: 8px 12px;
@@ -963,7 +944,8 @@ a.hashtag {
     background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 50%, #1e1e1e 100%);
     border-top: 2px solid #0a0a0a;
 
-    &__item {
+    ._feat_navigation_panel_mobile_nav__list a,
+    ._feat_navigation_panel_mobile_nav__list button {
       &.active {
         background: linear-gradient(
           180deg,
