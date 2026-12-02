@@ -308,20 +308,6 @@ jobs:
         ports:
           - 9200:9200
 
-      opensearch:
-        image: ${{ contains(matrix.search-image, 'opensearch') && matrix.search-image || '' }}
-        env:
-          discovery.type: single-node
-          DISABLE_INSTALL_DEMO_CONFIG: true
-          DISABLE_SECURITY_PLUGIN: true
-        options: >-
-          --health-cmd "curl http://localhost:9200/_cluster/health"
-          --health-interval 2s
-          --health-timeout 3s
-          --health-retries 50
-        ports:
-          - 9200:9200
-
     env:
       DB_HOST: localhost
       DB_USER: postgres
@@ -334,10 +320,14 @@ jobs:
 
     strategy:
       fail-fast: false
+      # app/chewy/statuses_index.rb uses the nori (Korean) analyzer, which only
+      # exists as a plugin. qdon/elasticsearch-nori bundles it; stock
+      # Elasticsearch and OpenSearch images do not, so index creation fails
+      # there with "Unknown tokenizer type [nori_tokenizer]". Do not add
+      # opensearchproject/opensearch back to this matrix.
       matrix:
         search-image:
           - qdon/elasticsearch-nori:8.8.1
-          - opensearchproject/opensearch:2
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
