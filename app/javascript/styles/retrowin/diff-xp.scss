@@ -425,7 +425,6 @@ select option {
 
 ._comp_status__root,
 .status,
-.detailed-status,
 .account,
 .notification {
   background: #fff;
@@ -477,7 +476,7 @@ select option {
 
 // Icons in status/notification areas - force black even in dark theme
 .status,
-.detailed-status,
+._comp_status__root,
 .account,
 .notification {
   .icon {
@@ -588,7 +587,7 @@ a.mention {
   color: var(--color-xp-light-blue);
 }
 
-a.hashtag {
+a._comp_status_handled_link__hashtag {
   color: #008000;
 }
 

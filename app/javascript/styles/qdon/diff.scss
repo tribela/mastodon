@@ -3,7 +3,7 @@ html {
 }
 
 .status__content__text,
-._comp_status_content__content,
+._comp_status_content__text,
 ._feat_compose__reply {
   pre:has(> code) {
     border: 1px solid var(--color-border-primary);
@@ -19,7 +19,7 @@ html:not([data-color-scheme]) {
     color: var(--color-pink);
   }
 
-  a.hashtag {
+  a._comp_status_handled_link__hashtag {
     color: var(--color-skyblue);
   }
 }
@@ -29,7 +29,7 @@ html:not([data-color-scheme]) {
     color: var(--color-dark-pink);
   }
 
-  a.hashtag {
+  a._comp_status_handled_link__hashtag {
     color: var(--color-dark-blue);
   }
 }

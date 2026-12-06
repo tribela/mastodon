@@ -66,7 +66,7 @@ html {
 }
 
 .status__content,
-._comp_status_content__content {
+._comp_status_content__text {
   font-size: 18px;
   line-height: 26px;
 }
@@ -96,7 +96,8 @@ html {
 .safety-action-modal__top,
 .dialog-modal__content,
 .report-dialog-modal__container,
-.confirmation-modal__container {
+.confirmation-modal__container,
+._comp_modal_shell_redesign__body {
   font-size: 18px;
 }
 
