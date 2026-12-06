@@ -9,9 +9,12 @@ import {
   GavelIcon,
   ShieldStarIcon,
   CompassIcon,
+  MagnifyingGlassIcon,
+  UserPlusIcon,
 } from '@phosphor-icons/react';
 
 import { Callout } from '@/flavours/glitch/components/callout/redesign';
+import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
 import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import {
@@ -31,6 +34,7 @@ import { NavigationHeader } from './header';
 import {
   useCustomFeeds,
   useFollowedHashtags,
+  useFollowRequestsCount,
   usePublicFeedsLink,
 } from './hooks';
 import { ListSection } from './list_section';
@@ -59,16 +63,24 @@ interface NavigationPanelProps {
   multiColumn?: boolean;
   collapsed?: boolean;
   onToggleCollapsed?: () => void;
+  shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }
 
 export const NavigationPanel: React.FC<NavigationPanelProps> = (props) => {
-  const { mode = 'static', multiColumn, collapsed, onToggleCollapsed } = props;
+  const {
+    mode = 'static',
+    multiColumn,
+    collapsed,
+    onToggleCollapsed,
+    shouldFocusToggleButtonRef,
+  } = props;
 
   if (mode === 'static' && collapsed) {
     return (
       <CollapsedNavigationPanel
         multiColumn={multiColumn}
         onToggleCollapsed={onToggleCollapsed}
+        shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
       />
     );
   } else {
@@ -81,12 +93,14 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
   mode = 'static',
   multiColumn,
   onToggleCollapsed,
+  shouldFocusToggleButtonRef,
 }) => {
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
 
   const isManager = canManageReports(permissions);
   const isAdmin = canViewAdminDashboard(permissions);
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
@@ -100,11 +114,11 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
       placement: 'bottom',
     });
 
-  const explore = trendsEnabled && (
+  const explore = trendsEnabled ? (
     <NavigationLink to='/explore' icon={CompassIcon}>
       <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
     </NavigationLink>
-  );
+  ) : null;
 
   const publicFeedsLink = usePublicFeedsLink();
   const publicFeeds = publicFeedsLink && (
@@ -130,6 +144,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
         siteName={siteName}
         isStuck={!isScrolledToTop}
         onToggleCollapsed={onToggleCollapsed}
+        shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         mode={mode}
       />
       {signedIn && (
@@ -144,6 +159,19 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='Saved Posts'
               />
             </NavigationLink>
+            {followRequestsCount > 0 && (
+              <NavigationLink
+                to='/follow_requests'
+                icon={UserPlusIcon}
+                badgeCount={followRequestsCount}
+              >
+                <FormattedMessage
+                  id='navigation_bar.follow_requests'
+                  defaultMessage='Follow Requests'
+                />
+              </NavigationLink>
+            )}
+
             <NavigationLink to='/scheduled' icon={CalendarBlankIcon}>
               <FormattedMessage
                 id='column.scheduled'
@@ -246,7 +274,21 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='About'
               />
             </NavigationLink>
-            {explore}
+            {explore ?? (
+              <NavigationLink
+                to={{
+                  pathname: '/search',
+                  state: { focusTarget: FOCUS_TARGET.SEARCH },
+                }}
+                icon={MagnifyingGlassIcon}
+                onClick={handleSearchLinkClick}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </NavigationLink>
+            )}
             {publicFeeds}
           </ul>
           <div className={classes.loggedOutContent}>
