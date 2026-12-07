@@ -1113,6 +1113,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/runtime@npm:^7.3.1":
+  version: 7.29.17
+  resolution: "@babel/runtime@npm:7.29.17"
+  checksum: 10c0/c56bdfd05d0316cc801f289dcae66d610e27993c5fc79f37e94d2a99c3b43312473fdc7e9f595b6e1201eb5d7398c8c614bd3bb7ff8c696ab0b5c7ecbeebcab2
+  languageName: node
+  linkType: hard
+
 "@babel/template@npm:^7.29.7":
   version: 7.29.7
   resolution: "@babel/template@npm:7.29.7"
@@ -3020,6 +3027,7 @@ __metadata:
     "@types/react-sparklines": "npm:1.7.5"
     "@types/redux-immutable": "npm:4.0.6"
     "@types/requestidlecallback": "npm:0.3.7"
+    "@types/twitter-text": "npm:^3"
     "@typescript/native": "npm:typescript@7.0.2"
     "@unhead/react": "npm:3.5.4"
     "@use-gesture/react": "npm:10.3.1"
@@ -3072,6 +3080,7 @@ __metadata:
     immutable: "npm:4.3.9"
     intl-messageformat: "npm:11.2.15"
     js-yaml: "npm:5.5.0"
+    lande: "npm:1.0.10"
     lint-staged: "npm:17.5.1"
     lodash: "npm:4.18.1"
     msw: "npm:3.0.8"
@@ -3083,6 +3092,7 @@ __metadata:
     prop-types: "npm:15.8.1"
     punycode: "npm:2.3.1"
     react: "npm:19.3.1"
+    react-debounce-input: "npm:3.3.0"
     react-dom: "npm:19.3.1"
     react-easy-crop: "npm:6.2.5"
     react-immutable-proptypes: "npm:2.2.0"
@@ -3109,7 +3119,9 @@ __metadata:
     substring-trie: "npm:1.0.2"
     terser: "npm:5.51.4"
     tesseract.js: "npm:7.0.0"
+    tesseract.js-core: "npm:^7.0.0"
     tiny-queue: "npm:0.2.1"
+    twitter-text: "npm:3.1.0"
     type-fest: "npm:6.0.3"
     typescript: "npm:@typescript/typescript6@6.0.2"
     typescript-eslint: "npm:8.74.0"
@@ -5109,6 +5121,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/twitter-text@npm:^3":
+  version: 3.1.10
+  resolution: "@types/twitter-text@npm:3.1.10"
+  checksum: 10c0/b90ae93104282aff29490252965a7728d8ea9811a7617669936205ab8037d54bb086e51db330e80e0952f340ddc88e593fbd8df61792bb671e353fa6623a26b2
+  languageName: node
+  linkType: hard
+
 "@types/use-sync-external-store@npm:^0.0.6":
   version: 0.0.6
   resolution: "@types/use-sync-external-store@npm:0.0.6"
@@ -6873,6 +6892,13 @@ __metadata:
   version: 3.51.0
   resolution: "core-js@npm:3.51.0"
   checksum: 10c0/1c10402cb9e8748c17327a68ba7a69e535d125cc81b63261506400681bdd814c6267c55fbc51fafd71d3094dcb25f5f41cc1bc5caba6a15118c73aec9653dd3b
+  languageName: node
+  linkType: hard
+
+"core-js@npm:^2.5.0":
+  version: 2.6.12
+  resolution: "core-js@npm:2.6.12"
+  checksum: 10c0/00128efe427789120a06b819adc94cc72b96955acb331cb71d09287baf9bd37bebd191d91f1ee4939c893a050307ead4faea08876f09115112612b6a05684b63
   languageName: node
   linkType: hard
 
@@ -9502,6 +9528,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lande@npm:1.0.10":
+  version: 1.0.10
+  resolution: "lande@npm:1.0.10"
+  dependencies:
+    toygrad: "npm:^2.6.0"
+  checksum: 10c0/27300be5937b6b9e245a7ea7a8216a0dcf5286a3b7ae38886c10c5c75b83fbfa1a69cd6754ab26bb38c6bd18aa8a2dcb62dea873506accb245cf82084acfee71
+  languageName: node
+  linkType: hard
+
 "language-subtag-registry@npm:^0.3.20":
   version: 0.3.23
   resolution: "language-subtag-registry@npm:0.3.23"
@@ -9681,7 +9716,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.debounce@npm:^4.0.8":
+"lodash.debounce@npm:^4, lodash.debounce@npm:^4.0.8":
   version: 4.0.8
   resolution: "lodash.debounce@npm:4.0.8"
   checksum: 10c0/762998a63e095412b6099b8290903e0a8ddcb353ac6e2e0f2d7e7d03abd4275fe3c689d88960eb90b0dde4f177554d51a690f22a343932ecbc50a5d111849987
@@ -11531,6 +11566,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"punycode@npm:1.4.1":
+  version: 1.4.1
+  resolution: "punycode@npm:1.4.1"
+  checksum: 10c0/354b743320518aef36f77013be6e15da4db24c2b4f62c5f1eb0529a6ed02fbaf1cb52925785f6ab85a962f2b590d9cd5ad730b70da72b5f180e2556b8bd3ca08
+  languageName: node
+  linkType: hard
+
 "punycode@npm:2.3.1, punycode@npm:^2.1.0, punycode@npm:^2.3.1":
   version: 2.3.1
   resolution: "punycode@npm:2.3.1"
@@ -11598,6 +11640,18 @@ __metadata:
     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
   checksum: 10c0/89b6cf252bdddfa06738ce8a6a84789a1a2310daf79c9f30d21112341de5778ab8afb23cac5db8dad9eadc0297bb90dbb447c4895d930a6f1ceec155e34cce05
+  languageName: node
+  linkType: hard
+
+"react-debounce-input@npm:3.3.0":
+  version: 3.3.0
+  resolution: "react-debounce-input@npm:3.3.0"
+  dependencies:
+    lodash.debounce: "npm:^4"
+    prop-types: "npm:^15.8.1"
+  peerDependencies:
+    react: ^15.3.0 || 16 || 17 || 18
+  checksum: 10c0/a015dc31ebb2777bdcc14b2b466994ff670f823c978bd5d3ee0bfd7955ccf4de48fadeac39a0a97bd8d628502c0808f384e48bf650d6a141b2f04c43275f0e29
   languageName: node
   linkType: hard
 
@@ -13291,6 +13345,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"toygrad@npm:^2.6.0":
+  version: 2.6.0
+  resolution: "toygrad@npm:2.6.0"
+  checksum: 10c0/96e42ced87431e99cec7d9b446c7827fe7782c2fd82bb5fc8c4a0855679011d809f9967096a60b4c8ceca867a29f1aadd62af447bdb652cb6f7fee279ae743ed
+  languageName: node
+  linkType: hard
+
 "tr46@npm:^7.0.0":
   version: 7.0.0
   resolution: "tr46@npm:7.0.0"
@@ -13350,6 +13411,25 @@ __metadata:
   version: 2.9.1
   resolution: "tslib@npm:2.9.1"
   checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
+  languageName: node
+  linkType: hard
+
+"twemoji-parser@npm:^11.0.2":
+  version: 11.0.2
+  resolution: "twemoji-parser@npm:11.0.2"
+  checksum: 10c0/b06116434ef19dcf34fcc44129482dcf561a4f78fd6525aba55329b5a50b525c68125f95d040e9274cd9a1f3e8315b8e6842bb735c68069530a9cb28422130d6
+  languageName: node
+  linkType: hard
+
+"twitter-text@npm:3.1.0":
+  version: 3.1.0
+  resolution: "twitter-text@npm:3.1.0"
+  dependencies:
+    "@babel/runtime": "npm:^7.3.1"
+    core-js: "npm:^2.5.0"
+    punycode: "npm:1.4.1"
+    twemoji-parser: "npm:^11.0.2"
+  checksum: 10c0/34f2b42df7a0cde707ae3d9138b0232eabced946ab9f825b2500fbcc0c8be8a494fdf98ab5f4c44d7c652843c0c3846ab0aba952c7e3ca90aad69edb06dccdf5
   languageName: node
   linkType: hard
 

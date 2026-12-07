@@ -1,0 +1,64 @@
+@use '../../mastodon/tokens/theme/utils' as utils;
+
+// Qdon dark base palette (upstream `base-*` architecture).
+// Restores the classic Qdon dark app background (near-black neutral) instead
+// of inheriting the upstream indigo base.
+@mixin base {
+  --base-color-bg: var(--color-grey-950);
+  --base-color-bg-desktop: color-mix(in srgb, var(--color-grey-950), black 30%);
+
+  // Qdon uses a saturated blue brand background; keep white text for contrast
+  --base-color-fg-on-accent: var(--color-white);
+}
+
+// Qdon dark theme token overrides
+@mixin tokens {
+  /* TEXT TOKENS */
+
+  --color-text-brand: var(--color-pink);
+  --color-text-brand-on-inverted: var(--color-dark-pink);
+
+  /* BACKGROUND TOKENS */
+
+  // Brand
+  --color-bg-brand-base: hsl(212deg 100% 44%);
+  --color-bg-brand-base-hover: hsl(212deg 100% 30%);
+  --color-bg-brand-soft: #{utils.css-alpha(
+      hsl(212deg 100% 44%),
+      calc(var(--overlay-strength-brand) * 2)
+    )};
+  --color-bg-brand-softest: hsl(212deg 25% 20%);
+
+  /* ERROR TOKENS */
+
+  // The upstream 5.0 redesign re-pointed the dark theme error tokens at the
+  // light palette (danger -> red-200 #ffc9c9), which turns danger buttons
+  // (`.button--dangerous`), destructive links and error text pink. Restore the
+  // pre-redesign dark values so danger UI keeps the original red.
+  --color-text-error: var(--color-red-300);
+  --color-text-on-error-base: var(--color-white);
+  --color-bg-error-base: var(--color-red-700);
+  --color-bg-error-base-hover: var(--color-red-800);
+  --color-bg-error-soft: var(--color-red-900);
+  --color-bg-error-softest: var(--color-red-950);
+  --color-border-error: var(--color-red-300);
+
+  /* BORDER TOKENS */
+
+  --color-border-primary: #{utils.css-alpha(hsl(212deg 100% 90%), 18%)};
+  --color-border-on-bg-secondary: #{utils.css-alpha(
+      hsl(212deg 100% 90%),
+      calc(18% / 1.5)
+    )};
+
+  /* GRAPHS/CHARTS TOKENS (LEGACY) */
+
+  --color-graph-primary-stroke: var(--color-text-brand);
+  --color-graph-primary-fill: var(--color-bg-brand-softest);
+
+  /* RICH TEXT TOKENS (LEGACY) */
+
+  --rich-text-container-color: #282828;
+  --rich-text-text-color: #efefef;
+  --rich-text-decorations-color: hsl(212deg 90% 80% / 100%);
+}

@@ -63,8 +63,13 @@ module ThemeHelper
 
   def current_theme
     # NOTE: this is slightly different from upstream, as it's a derived value used
-    # for the sole purpose of pointing to the appropriate stylesheet pack
-    [current_flavour, current_skin]
+    # for the sole purpose of pointing to the appropriate stylesheet pack.
+    # Settings and admin pages are Rails-rendered, so they always use the default
+    # flavour's styles even when the web app itself runs another flavour.
+    flavour = controller_path.match?(%r{\A(settings|admin)/}) && current_flavour == 'legacy' ? 'glitch' : current_flavour
+    skin = [current_user&.setting_skin, Setting.skin, 'default'].find { |candidate| Themes.instance.skins_for(flavour).include?(candidate) }
+
+    [flavour, skin]
   end
 
   def color_scheme

@@ -31,5 +31,6 @@
     "config/vite",
     "app/javascript",
     ".storybook/*"
-  ]
+  ],
+  "exclude": ["app/javascript/flavours/legacy"]
 }

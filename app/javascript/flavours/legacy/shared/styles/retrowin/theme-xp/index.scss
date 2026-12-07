@@ -1,0 +1,41 @@
+@use 'base';
+@use 'light';
+@use 'dark';
+@use '../../mastodon/tokens/theme/light' as mastodon-light;
+@use '../../mastodon/tokens/theme/dark' as mastodon-dark;
+@use '../../mastodon/tokens/theme/utils' as utils;
+
+html {
+  @include base.palette;
+}
+
+// Dark theme: XP Black Edition
+[data-color-scheme='dark'],
+html:not([data-color-scheme]) {
+  color-scheme: dark;
+
+  @include dark.palette-dark;
+  @include dark.base;
+  @include mastodon-dark.tokens;
+  @include dark.tokens-dark;
+
+  &[data-contrast='high'],
+  [data-contrast='high'] & {
+    @include dark.base-contrast;
+  }
+}
+
+// Light theme: XP Luna
+[data-color-scheme='light'] {
+  color-scheme: light;
+
+  @include light.base;
+  @include mastodon-light.tokens;
+  @include utils.invert-on-light;
+  @include light.tokens;
+
+  &[data-contrast='high'],
+  [data-contrast='high'] & {
+    @include light.base-contrast;
+  }
+}

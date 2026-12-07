@@ -1,0 +1,19 @@
+#  (REQUIRED) The directory which contains the entry point files.
+pack_directory: app/javascript/flavours/legacy/entrypoints
+
+#  (OPTIONAL) Define files to be preloaded when a logged-in user is
+#  visiting the main web app.
+signed_in_preload:
+  - flavours/legacy/async/compose.js
+  - flavours/legacy/async/home_timeline.js
+  - flavours/legacy/async/notifications.js
+
+#  (OPTIONAL) The directory which contains localization files for
+#  the flavour, relative to this directory. The contents of this
+#  directory must be `.json` files whose names correspond to
+#  language tags and whose default exports are a messages object.
+locales: locales
+
+#  (OPTIONAL) A file to use as the preview screenshot for the flavour,
+#  or an array thereof. These are the full path from `app/javascript/`.
+screenshot: flavours/legacy/images/glitch-preview.png

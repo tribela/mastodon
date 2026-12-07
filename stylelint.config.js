@@ -5,6 +5,8 @@ module.exports = {
     'app/javascript/flavours/glitch/styles/mastodon/reset.scss',
     'app/javascript/styles/win95.scss',
     'app/javascript/styles/birdsite/*.scss',
+    'app/javascript/flavours/legacy/**/*',
+    'app/javascript/skins/legacy/**/*',
     'coverage/**/*',
     'node_modules/**/*',
     'public/assets/**/*',

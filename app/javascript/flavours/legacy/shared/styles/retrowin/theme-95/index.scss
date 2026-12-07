@@ -1,0 +1,25 @@
+@use 'base';
+@use 'light';
+@use '../../mastodon/tokens/theme/light' as mastodon-light;
+@use '../../mastodon/tokens/theme/utils' as utils;
+
+html {
+  @include base.palette;
+}
+
+// Retro 95 is always light theme
+[data-color-scheme='dark'],
+[data-color-scheme='light'],
+html:not([data-color-scheme]) {
+  color-scheme: light;
+
+  @include light.base;
+  @include mastodon-light.tokens;
+  @include utils.invert-on-light;
+  @include light.tokens;
+
+  &[data-contrast='high'],
+  [data-contrast='high'] & {
+    @include light.base-contrast;
+  }
+}

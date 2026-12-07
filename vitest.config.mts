@@ -38,6 +38,7 @@ const legacyTests: TestProjectInlineConfiguration = {
     exclude: [
       ...configDefaults.exclude,
       '**/node_modules/**',
+      'app/javascript/flavours/legacy/**',
       'vendor/**',
       'config/**',
       'log/**',

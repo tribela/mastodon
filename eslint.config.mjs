@@ -130,6 +130,7 @@ export const baseConfig = [
 export default tseslint.config([
   baseConfig,
   globalIgnores([
+    'app/javascript/flavours/legacy/**/*',
     'build/**/*',
     'coverage/**/*',
     'db/**/*',

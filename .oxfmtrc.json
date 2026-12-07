@@ -24,6 +24,10 @@
     "app/javascript/flavours/glitch/styles/reset.scss",
     "app/javascript/styles/tangerine/tangerine.scss",
 
+    // Vendored 4.x legacy flavour
+    "/app/javascript/flavours/legacy",
+    "/app/javascript/skins/legacy",
+
     // Automatically generated
     "/app/javascript/mastodon/features/emoji/emoji_map.json",
     "/app/javascript/mastodon/features/emoji/emoji_data.json",
