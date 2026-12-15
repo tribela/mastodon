@@ -1832,7 +1832,6 @@ es-AR:
       your_appeal_pending: Enviaste una apelación
       your_appeal_rejected: Se rechazó tu apelación
   edit_profile:
-    other: Otros
     privacy_redesign_body: La opción de mostrar tus seguidores y seguidores ahora se hace directamente a partir de tu perfil.
     redesign_body: Ahora podés acceder a la edición del perfil desde la propia página de perfil.
     redesign_button: Ir allí
@@ -2454,6 +2453,7 @@ es-AR:
     edited_at_html: Editado el %{date}
     errors:
       in_reply_not_found: El mensaje al que intentás responder no existe.
+      quoted_status_not_allowed: El mensaje que intentás citar no permite hacerlo.
       quoted_status_not_found: El mensaje al que intentás citar parece que no existe.
       quoted_user_not_mentioned: No se puede citar a un usuario no mencionado en un mensaje de mención privada.
     over_character_limit: se excedió el límite de %{max} caracteres
