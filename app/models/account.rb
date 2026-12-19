@@ -252,6 +252,10 @@ class Account < ApplicationRecord
     user.chosen_languages.map { |l| l == 'und' ? nil : l }
   end
 
+  def display_name_or_username
+    display_name.presence || username
+  end
+
   def pretty_username
     # Return special username for user-facing invalid handle accounts
     return id.to_s if invalidated_username?

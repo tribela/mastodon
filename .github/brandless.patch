@@ -34,21 +34,6 @@ index 5012da6344..2077064f2c 100644
    });
  }).catch((e: unknown) => {
    console.error(e);
-diff --git a/app/lib/themes.rb b/app/lib/themes.rb
-index d3cffc1615..f711229da6 100644
---- a/app/lib/themes.rb
-+++ b/app/lib/themes.rb
-@@ -4,8 +4,8 @@ class Themes
-   include Singleton
- 
-   THEME_COLORS = {
--    dark: '#ffc0fb',
--    light: '#ffc0fb',
-+    dark: '#181820',
-+    light: '#ffffff',
-   }.freeze
- 
-   def initialize
 diff --git a/app/models/concerns/account/avatar.rb b/app/models/concerns/account/avatar.rb
 index 6185d000c2..c0d491d454 100644
 --- a/app/models/concerns/account/avatar.rb

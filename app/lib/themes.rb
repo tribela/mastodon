@@ -3,11 +3,6 @@
 class Themes
   include Singleton
 
-  THEME_COLORS = {
-    dark: '#ffc0fb',
-    light: '#ffc0fb',
-  }.freeze
-
   def initialize
     @flavours = {}
 
