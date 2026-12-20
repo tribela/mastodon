@@ -17,7 +17,8 @@ export const TranslateButton: React.FC<{
 }> = ({ status, onTranslate }) => {
   const { signedIn } = useIdentity();
   const targetLanguages = useAppSelector(
-    (state) => state.server.translationLanguages.item?.[status.language],
+    (state) =>
+      state.server.translationLanguages.item?.[status.language || 'und'],
   );
   const intl = useIntl();
 
