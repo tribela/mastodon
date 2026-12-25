@@ -1602,6 +1602,16 @@ body > [data-popover-placement] {
     margin-top: 8px; // glitch: reduced margins
   }
 
+  // Keep the video player the same width as photos so portrait videos
+  // don't shrink to their aspect ratio and sit against the left edge.
+  .video-player {
+    width: 100%;
+
+    video {
+      object-fit: contain;
+    }
+  }
+
   &--in-thread {
     --thread-margin: calc(46px + 8px);
 
@@ -8095,6 +8105,13 @@ img.modal-warning {
   }
 
   @include fullwidth-gallery;
+
+  // `width: inherit` resolves to `auto`, which lets `aspect-ratio` and
+  // `max-height` shrink portrait videos against the left edge. Match the
+  // negative margins from `fullwidth-gallery` so the player stays full-width.
+  &.full-width {
+    width: calc(100% + 28px);
+  }
 
   @container (width > 500px) {
     max-height: var(--max-media-height-large);
