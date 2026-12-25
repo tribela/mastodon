@@ -98,6 +98,20 @@ RSpec.describe ThemeHelper do
         end
       end
     end
+
+    context 'when flavour is legacy' do
+      before { allow(helper).to receive(:current_flavour).and_return('legacy') }
+
+      context 'when the admin layout is active' do
+        before { helper.content_for(:body_classes, 'admin') }
+
+        it { is_expected.to eq(['glitch', 'qdon']) }
+      end
+
+      context 'when the admin layout is not active' do
+        it { is_expected.to eq(['legacy', 'qdon']) }
+      end
+    end
   end
 
   describe '#page_color_scheme' do

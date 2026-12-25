@@ -42,6 +42,19 @@ RSpec.describe 'Auth Registration' do
       expect(page)
         .to have_current_path(edit_user_registration_path)
     end
+
+    context 'when the user is using the legacy flavour' do
+      before do
+        user.settings.update(flavour: 'legacy')
+        user.save!
+      end
+
+      it 'uses the 5.0 stylesheet on the account settings page' do
+        visit edit_user_registration_path
+
+        expect(page).to have_css('link[href*="skins/glitch/qdon"]', visible: :all)
+      end
+    end
   end
 
   context 'with open registrations' do
